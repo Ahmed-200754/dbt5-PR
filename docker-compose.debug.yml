@@ -1,0 +1,49 @@
+# docker-compose.debug.yml
+# Debug override for dbt5 compose environment.
+# Usage: docker compose -f compose.yaml -f docker-compose.debug.yml up
+#
+# This file enables:
+#   - Debug build with full symbols (CMAKE_BUILD_TYPE=Debug)
+#   - ptrace capability for GDB attachment
+#   - Source volume mount for live code edits
+#   - DEBUG_SLEEP: seconds to wait on startup before running (attach GDB in this window)
+
+services:
+  dbt5-client:
+    build:
+      args:
+        - BUILD_TYPE=Debug
+    cap_add:
+      - SYS_PTRACE
+    security_opt:
+      - seccomp:unconfined
+    volumes:
+      - ./src:/usr/local/src/dbt5/src
+    environment:
+      - DEBUG_SLEEP=${DEBUG_SLEEP:-0}
+
+  dbt5-driver:
+    build:
+      args:
+        - BUILD_TYPE=Debug
+    cap_add:
+      - SYS_PTRACE
+    security_opt:
+      - seccomp:unconfined
+    volumes:
+      - ./src:/usr/local/src/dbt5/src
+    environment:
+      - DEBUG_SLEEP=${DEBUG_SLEEP:-0}
+
+  dbt5-market:
+    build:
+      args:
+        - BUILD_TYPE=Debug
+    cap_add:
+      - SYS_PTRACE
+    security_opt:
+      - seccomp:unconfined
+    volumes:
+      - ./src:/usr/local/src/dbt5/src
+    environment:
+      - DEBUG_SLEEP=${DEBUG_SLEEP:-0}
